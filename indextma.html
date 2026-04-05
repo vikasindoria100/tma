@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Channel Manager Pro</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #222222);
+            margin: 0; padding: 20px; text-align: center;
+        }
+        .card {
+            background: var(--tg-theme-secondary-bg-color, #f0f0f0);
+            border-radius: 15px; padding: 20px; margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .stat { font-size: 24px; font-weight: bold; color: #31b545; }
+        .btn {
+            background-color: var(--tg-theme-button-color, #2481cc);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            border: none; border-radius: 10px; padding: 15px 25px;
+            font-size: 16px; font-weight: bold; cursor: pointer; width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <h2 id="welcome">Welcome!</h2>
+    
+    <div class="card">
+        <p>Estimated Ad RevShare (TON)</p>
+        <div class="stat">145.82 TON</div>
+    </div>
+
+    <div class="card">
+        <p>Active Channels</p>
+        <div class="stat">150 / 150</div>
+    </div>
+
+    <button class="btn" onclick="withdraw()">💸 Withdraw to Fragment</button>
+
+    <script>
+        // 2. Initialize the App
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand(); // Make it full screen
+
+        // 3. Use user data from Telegram
+        const user = tg.initDataUnsafe?.user;
+        if (user) {
+            document.getElementById('welcome').innerText = `Hello, ${user.first_name}!`;
+        }
+
+        function withdraw() {
+            tg.showPopup({
+                title: 'Withdrawal',
+                message: 'Do you want to withdraw 145.82 TON to your linked wallet?',
+                buttons: [{id: 'ok', type: 'ok'}, {type: 'cancel'}]
+            });
+            // 4. Trigger haptic feedback (vibration)
+            tg.HapticFeedback.impactOccurred('heavy');
+        }
+    </script>
+</body>
+</html>
